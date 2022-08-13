@@ -1,11 +1,10 @@
-# Index
 The index is used for sorting. Items can be added, removed and looked-up in constant-low time.<br>
 It is comparable to the set-class in the standard-library.
 ```
 Clusters::index
 ```
 
-## Creation
+# Creation
 To create an index You need to specify the item-type.<br>
 With standard-settings Your index has 32 bit and a group-size of 10,<br>
 You can change this with additional template-arguments:
@@ -15,7 +14,7 @@ Clusters::index<std::string> index; // String-index
 Clusters::index<int, uint64_t, 100> index; // Integer-index with 64 bit and a group-size of 100
 ```
 
-## Access
+# Access
 You can access items in an index by position or by look-up:
 ```
 auto i=index[0]; // Returns the item at position 0
@@ -26,7 +25,7 @@ auto it=index.find(5, index_find_method::below_or_equal); // Returns an iterator
 auto count=index.get_count(); // Returns the number of items in the index
 ```
 
-## Modification
+# Modification
 When adding an item it gets inserted at the right position automatically.<br>
 You can overwrite an existing item by using the set-function:
 ```
@@ -40,13 +39,13 @@ index.remove_at(0); // Remove item at position 0
 index.clear(); // Remove all items
 ```
 
-## Iteration
-### Standard-Iteration
+# Iteration
+## Standard-Iteration
 ```
 for(auto i: index)
     std::cout<<i<<"\n"; // Prints every item to screen in correct order
 ```
-### Removing items while iterating
+## Removing items while iterating
 ```
 for(auto it=index.begin(); it.has_current(); )
     {
@@ -58,13 +57,13 @@ for(auto it=index.begin(); it.has_current(); )
     it.move_next();
     }
 ```
-### Reverse iteration
+## Reverse iteration
 ```
 for(auto it=index.end(); it.has_current(); it.move_previous())
     std::cout<<*it<<"\n"; // Prints items to the screen in correct reverse order
 ```
 
-## Benchmark
+# Benchmark
 This is a comparison to the set-class in the standard-library.<br>
 I added 10'000'000 items in a release-build with full optimization:
 ```
