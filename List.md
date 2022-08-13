@@ -1,12 +1,11 @@
 
-# List
 The most simple Cluster is the list. Items can be inserted and removed in constant low time.<br>
 There is no comparable class in the standard-library.
 ```
 Clusters::list
 ```
 
-## Creation
+# Creation
 To create a list You have to specify the item-type.<br>
 With standard-settings Your list has 32 bit and a group-size of 10,<br>
 You can change this with additional template-arguments:
@@ -16,7 +15,7 @@ Clusters::list<std::string> list; // String-list
 Clusters::list<int, uint64_t, 100> list; // Integer-list with 64 bit and a group-size of 100
 ```
 
-## Access
+# Access
 You can access items in the list by position: 
 ```
 auto i=list[0]; // Returns the first item in the list
@@ -24,7 +23,7 @@ auto i=list.get_at(0); // Same as above
 auto count=list.get_count(); // Returns the number of items in the list
 ```
 
-## Modification
+# Modification
 ```
 list.append(0); // Append value 0 to the list
 list.insert_at(0, 0); // Insert value 0 to the beginning
@@ -33,13 +32,13 @@ list.remove_at(0); // Remove item at position 0
 list[0]=0; // Set item at position 0 to 0
 ```
 
-## Iteration
-### Standard-Iteration
+# Iteration
+## Standard-Iteration
 ```
 for(int i: list)
     std::cout<<i<<"\n"; // Prints every item to the screen
 ```
-### Removing items while iterating
+## Removing items while iterating
 ```
 for(auto it=list.begin(); it.has_current(); )
     {
@@ -51,7 +50,7 @@ for(auto it=list.begin(); it.has_current(); )
     it.move_next();
     }
 ```
-### Reverse iteration
+## Reverse iteration
 ```
 for(auto it=list.end(); it.has_current(); it.move_previous())
     std::cout<<*it<<"\n"; // Prints items in reverse order to the screen
