@@ -5,7 +5,7 @@ It is comparable to the map-class in the standard-library.
 Clusters::map
 ```
 
-# Creation
+## Creation
 To create a map You need to specify the key-type and the value-type.<br>
 With standard-settings Your map has 32 bit and a group-size of 10,<br>
 You can change this with additional template-arguments:
@@ -15,7 +15,7 @@ Clusters::map<std::string, std::string> index; // String-map with string-values
 Clusters::map<int, int, uint64_t, 100> index; // Integer-map integer-values, 64 bit and a group-size of 100
 ```
 
-# Access
+## Access
 You can access items in a map by position or by look-up:
 ```
 auto i=map[0]; // Returns the value of the item with a key of 0
@@ -26,7 +26,7 @@ auto it=map.find(5, index_find_method::below_or_equal); // Returns an iterator a
 auto count=map.get_count(); // Returns the number of items in the map
 ```
 
-# Modification
+## Modification
 When adding an item it gets inserted at the right position automatically.<br>
 You can overwrite an existing item by using the set-function:
 ```
@@ -41,13 +41,13 @@ map.remove_at(0); // Remove item at position 0
 map.clear(); // Remove all items
 ```
 
-# Iteration
-## Standard-Iteration
+## Iteration
+### Standard-Iteration
 ```
 for(auto &item: map)
     std::cout<<item.get_key()<<": "<<item.get_value()<<"\n"; // Prints every item to screen in correct order
 ```
-## Removing items while iterating
+### Removing items while iterating
 ```
 for(auto it=map.begin(); it.has_current(); )
     {
@@ -59,13 +59,13 @@ for(auto it=map.begin(); it.has_current(); )
     it.move_next();
     }
 ```
-## Reverse iteration
+### Reverse iteration
 ```
 for(auto it=map.end(); it.has_current(); it.move_previous())
     std::cout<<it->get_key()": "<<it->get_value()<<"\n"; // Prints items to the screen in correct reverse order
 ```
 
-# Benchmark
+## Benchmark
 This is a comparison to the map-class in the standard-library.<br>
 I added 10'000'000 items in a release-build with full optimization:
 ```
