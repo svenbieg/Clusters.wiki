@@ -2,7 +2,7 @@
 The most simple Cluster is the list. Items can be inserted and removed in constant low time.<br>
 There is no comparable class in the standard-library.
 ```
-Clusters::list
+Clusters::list<_item_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
