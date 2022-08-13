@@ -36,7 +36,7 @@ list[0]=0; // Set item at position 0 to 0
 ### Standard-Iteration
 ```
 for(int i: list)
-    std::cout<<i<<"\n"; // Prints every item to the screen
+    std::cout<<i<<"\n"; // Print items to the screen
 ```
 ### Removing items while iterating
 ```
@@ -53,5 +53,5 @@ for(auto it=list.begin(); it.has_current(); )
 ### Reverse iteration
 ```
 for(auto it=list.end(); it.has_current(); it.move_previous())
-    std::cout<<*it<<"\n"; // Prints items in reverse order to the screen
+    std::cout<<*it<<"\n"; // Print items to the screen in reverse order
 ```
