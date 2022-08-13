@@ -50,7 +50,7 @@ for(auto it=list.begin(); it.has_current(); )
     it.move_next();
     }
 ```
-### Reverse iteration
+### Reverse-Iteration
 ```
 for(auto it=list.end(); it.has_current(); it.move_previous())
     std::cout<<*it<<"\n"; // Print items to the screen in reverse order
