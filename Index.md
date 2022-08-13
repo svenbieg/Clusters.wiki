@@ -1,7 +1,7 @@
 The index is used for sorting. Items can be added, removed and looked-up in constant-low time.<br>
 It is comparable to the set-class in the standard-library.
 ```
-Clusters::index
+Clusters::index<_item_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
@@ -43,7 +43,7 @@ index.clear(); // Remove all items
 ### Standard-Iteration
 ```
 for(auto i: index)
-    std::cout<<i<<"\n"; // Prints every item to screen in correct order
+    std::cout<<i<<"\n"; // Print items to screen in correct order
 ```
 ### Removing items while iterating
 ```
@@ -57,15 +57,15 @@ for(auto it=index.begin(); it.has_current(); )
     it.move_next();
     }
 ```
-### Reverse iteration
+### Reverse-Iteration
 ```
 for(auto it=index.end(); it.has_current(); it.move_previous())
-    std::cout<<*it<<"\n"; // Prints items to the screen in correct reverse order
+    std::cout<<*it<<"\n"; // Print items to the screen in correct reverse order
 ```
 
 ## Benchmark
 This is a comparison to the set-class in the standard-library.<br>
-I added 10'000'000 items in a release-build with full optimization:
+I added 10'000'000 integers in a release-build with full optimization:
 ```
 int count=10'000'000;
 Clusters::index<int> index;
