@@ -1,0 +1,82 @@
+# Index
+The index is used for sorting. Items can be added, removed and looked-up in constant-low time.<br>
+It is comparable to the set-class in the standard-library.
+```
+Clusters::index
+```
+
+## Creation
+To create an index You need to specify the item-type.<br>
+With standard-settings Your index has 32 bit and a group-size of 10,<br>
+You can change this with additional template-arguments:
+```
+Clusters::index<int> index; // Integer-index
+Clusters::index<std::string> index; // String-index
+Clusters::index<int, uint64_t, 100> index; // Integer-index with 64 bit and a group-size of 100
+```
+
+## Access
+You can access items in an index by position or by look-up:
+```
+auto i=index[0]; // Returns the item at position 0
+auto i=index.get_at(0); // Same as above
+bool has_item=index.contains(5); // Returns if the index contains the number 5
+auto it=index.find(5); // Returns an iterator at number 5 or above
+auto it=index.find(5, index_find_method::below_or_equal); // Returns an iterator at number 5 or below
+auto count=index.get_count(); // Returns the number of items in the index
+```
+
+## Modification
+When adding an item it gets inserted at the right position automatically.<br>
+You can overwrite an existing item by using the set-function:
+```
+bool added=index.add(5); // True
+added=index.add(6); // True
+added=index.add(5); // False - the item has existed already
+index.set(5); // Overwrites the item or adds it if doesn't exist
+bool removed=index.remove(5); // Remove number 5 (true)
+removed=index.remove(4); // False
+index.remove_at(0); // Remove item at position 0
+index.clear(); // Remove all items
+```
+
+## Iteration
+### Standard-Iteration
+```
+for(auto i: index)
+    std::cout<<i<<"\n"; // Prints every item to screen in correct order
+```
+### Removing items while iterating:
+```
+for(auto it=index.begin(); it.has_current(); )
+    {
+    if(*it%2==0)
+        {
+        it.remove_current(); // Remove every even number
+        continue;
+        }
+    it.move_next();
+    }
+```
+### Reverse iteration:
+```
+for(auto it=index.end(); it.has_current(); it.move_previous())
+    std::cout<<*it<<"\n"; // Prints items to the screen in correct reverse order
+```
+
+## Benchmark
+This is a comparison to the set-class in the standard-library.<br>
+I added 10'000'000 items in a release-build with full optimization:
+```
+int count=10'000'000;
+Clusters::index<int> index;
+for(int i=0; i<count; i++)
+    index.add(i);
+std::set<int> set;
+for(int i=0; i<count; i++)
+    set.insert(i);
+```
+
+![set](https://user-images.githubusercontent.com/12587394/184486315-df08b26d-7418-47f5-a8c5-0508bb78e2bf.jpg)
+
+The index has been 5 times faster and needed only about 30% memory!
