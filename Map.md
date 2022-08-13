@@ -2,7 +2,7 @@ The map is an [Index](https://github.com/svenbieg/Clusters/wiki/Index) with key-
 Items can be added, removed and looked-up in constant-low time.<br>
 It is comparable to the map-class in the standard-library.
 ```
-Clusters::map
+Clusters::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
@@ -10,9 +10,9 @@ To create a map You need to specify the key-type and the value-type.<br>
 With standard-settings Your map has 32 bit and a group-size of 10,<br>
 You can change this with additional template-arguments:
 ```
-Clusters::map<int, int> map; // Integer-map with Integer-values
+Clusters::map<int, int> map; // Integer-map with integer-values
 Clusters::map<std::string, std::string> index; // String-map with string-values
-Clusters::map<int, int, uint64_t, 100> index; // Integer-map integer-values, 64 bit and a group-size of 100
+Clusters::map<int, int, uint64_t, 100> index; // Integer-map with integer-values, 64 bit and a group-size of 100
 ```
 
 ## Access
@@ -32,8 +32,8 @@ You can overwrite an existing item by using the set-function:
 ```
 bool added=map.add(5, 0); // True
 added=map.add(6, 0); // True
-added=map.add(5, 1); // False - the item has existed already
-map.set(5, 0); // Overwrites the value or adds the item if doesn't exist
+added=map.add(5, 1); // False - the item exists already
+map.set(5, 0); // Overwrites the item or adds it if doesn't exist
 map[5]=0; // Same as above
 bool removed=map.remove(5); // Remove the item with a key of 5 (true)
 removed=map.remove(4); // False
@@ -59,7 +59,7 @@ for(auto it=map.begin(); it.has_current(); )
     it.move_next();
     }
 ```
-### Reverse iteration
+### Reverse-Iteration
 ```
 for(auto it=map.end(); it.has_current(); it.move_previous())
     std::cout<<it->get_key()": "<<it->get_value()<<"\n"; // Prints items to the screen in correct reverse order
