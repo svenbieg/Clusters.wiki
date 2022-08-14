@@ -47,7 +47,12 @@ map.clear(); // Remove all items
 for(auto &item: map)
     std::cout<<item.get_key()<<": "<<item.get_value()<<"\n"; // Prints every item to screen in correct order
 ```
-### Removing items while iterating
+### Reverse-Iteration
+```
+for(auto it=map.rbegin(); it.has_current(); it.move_previous())
+    std::cout<<it->get_key()": "<<it->get_value()<<"\n"; // Prints items to the screen in correct reverse order
+```
+### Modifying while iterating
 ```
 for(auto it=map.begin(); it.has_current(); )
     {
@@ -58,11 +63,6 @@ for(auto it=map.begin(); it.has_current(); )
         }
     it.move_next();
     }
-```
-### Reverse-Iteration
-```
-for(auto it=map.end(); it.has_current(); it.move_previous())
-    std::cout<<it->get_key()": "<<it->get_value()<<"\n"; // Prints items to the screen in correct reverse order
 ```
 
 ## Benchmark
