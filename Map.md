@@ -6,7 +6,7 @@ Clusters::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
-To create a map You need to specify the key-type and the value-type.<br>
+To create a map You need to specify the key- and the value-type.<br>
 With standard-settings Your map has 32 bit and a group-size of 10,<br>
 You can change this with additional template-arguments:
 ```
