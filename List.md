@@ -38,7 +38,12 @@ list[0]=0; // Set item at position 0 to 0
 for(int i: list)
     std::cout<<i<<"\n"; // Print items to the screen
 ```
-### Removing items while iterating
+### Reverse-Iteration
+```
+for(auto it=list.rbegin(); it.has_current(); it.move_previous())
+    std::cout<<*it<<"\n"; // Print items to the screen in reverse order
+```
+### Modifying while iterating
 ```
 for(auto it=list.begin(); it.has_current(); )
     {
@@ -49,9 +54,4 @@ for(auto it=list.begin(); it.has_current(); )
         }
     it.move_next();
     }
-```
-### Reverse-Iteration
-```
-for(auto it=list.end(); it.has_current(); it.move_previous())
-    std::cout<<*it<<"\n"; // Print items to the screen in reverse order
 ```
