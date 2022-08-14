@@ -16,7 +16,7 @@ Clusters::map<int, int, uint64_t, 100> index; // Integer-map with integer-values
 ```
 
 ## Access
-You can access items in a map by position or by look-up:
+You can access items by position or by look-up:
 ```
 auto i=map[0]; // Returns the value of the item with a key of 0
 auto i=map.get_at(0); // Returns the item at position 0
