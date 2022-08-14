@@ -80,4 +80,4 @@ for(int i=0; i<count; i++)
 
 ![map](https://user-images.githubusercontent.com/12587394/184492749-53b4e9a2-1d98-4795-965f-4c50d4b41c23.jpg)
 
-The map has been 5 times faster and needed only about 50% memory!
+The map has been 5 times faster and needed only about 40% memory!
