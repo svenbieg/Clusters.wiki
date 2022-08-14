@@ -30,6 +30,7 @@ list.insert_at(0, 0); // Insert value 0 at position 0
 list[0]=0; // Set item at position 0 to 0
 list.set_at(0, 0); // Same as above
 list.remove_at(0); // Remove item at position 0
+list.clear(); // Remove all items
 ```
 
 ## Iteration
