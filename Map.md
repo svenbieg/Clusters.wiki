@@ -22,7 +22,7 @@ auto i=map[0]; // Returns the value of the item with a key of 0
 auto i=map.get_at(0); // Returns the item at position 0
 bool has_item=map.contains(5); // Returns if the map contains an item with a key of 5
 auto it=map.find(5); // Returns an iterator at the item with a key of 5 or above
-auto it=map.find(5, index_find_method::below_or_equal); // Returns an iterator at the item with a key of 5 or below
+auto it=map.find(5, false); // Returns an iterator at the item with a key of 5 or below
 auto count=map.get_count(); // Returns the number of items in the map
 ```
 
