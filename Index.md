@@ -15,7 +15,7 @@ Clusters::index<int, uint64_t, 100> index; // Integer-index with 64 bit and a gr
 ```
 
 ## Access
-You can access items in an index by position or by look-up:
+You can access items by position or by look-up:
 ```
 auto i=index[0]; // Returns the item at position 0
 auto i=index.get_at(0); // Same as above
