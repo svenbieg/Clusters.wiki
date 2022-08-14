@@ -21,7 +21,7 @@ auto i=index[0]; // Returns the item at position 0
 auto i=index.get_at(0); // Same as above
 bool has_item=index.contains(5); // Returns if the index contains the number 5
 auto it=index.find(5); // Returns an iterator at number 5 or above
-auto it=index.find(5, index_find_method::below_or_equal); // Returns an iterator at number 5 or below
+auto it=index.find(5, false); // Returns an iterator at number 5 or below
 auto count=index.get_count(); // Returns the number of items in the index
 ```
 
