@@ -45,7 +45,12 @@ index.clear(); // Remove all items
 for(auto i: index)
     std::cout<<i<<"\n"; // Print items to screen in correct order
 ```
-### Removing items while iterating
+### Reverse-Iteration
+```
+for(auto it=index.rbegin(); it.has_current(); it.move_previous())
+    std::cout<<*it<<"\n"; // Print items to the screen in correct reverse order
+```
+### Modifying while iterating
 ```
 for(auto it=index.begin(); it.has_current(); )
     {
@@ -56,11 +61,6 @@ for(auto it=index.begin(); it.has_current(); )
         }
     it.move_next();
     }
-```
-### Reverse-Iteration
-```
-for(auto it=index.end(); it.has_current(); it.move_previous())
-    std::cout<<*it<<"\n"; // Print items to the screen in correct reverse order
 ```
 
 ## Benchmark
