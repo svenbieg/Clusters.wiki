@@ -15,7 +15,7 @@ Clusters::list<int, uint64_t, 100> list; // Integer-list with 64 bit and a group
 ```
 
 ## Access
-You can access items in by position: 
+You can access items by position: 
 ```
 auto i=list[0]; // Returns the first item in the list
 auto i=list.get_at(0); // Same as above
