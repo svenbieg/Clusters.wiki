@@ -37,7 +37,7 @@ added=map.add(5, 1); // False - the item exists already
 map.set(5, 0); // Overwrites the item or adds it if doesn't exist
 map[5]=0; // Same as above
 bool removed=map.remove(5); // Remove the item with a key of 5 (true)
-removed=map.remove(4); // False
+removed=map.remove(4); // False - the item didn't exist
 map.remove_at(0); // Remove item at position 0
 map.clear(); // Remove all items
 ```
