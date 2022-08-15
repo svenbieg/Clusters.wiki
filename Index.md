@@ -1,4 +1,4 @@
-The index is used for sorting. Items can be added, removed and looked-up in constant-low time.<br>
+The index is used for sorting. Items can be added, removed and looked-up in constant low time.<br>
 It is comparable to the set-class in the standard-library.
 ```
 Clusters::index<_item_t, _size_t=uint32_t, _group_size=10>
