@@ -6,8 +6,7 @@ Clusters::index<_item_t, _size_t=uint32_t, _group_size=10>
 
 ## Creation
 To create an index You need to specify the item-type.<br>
-With standard-settings Your index has 32 bit and a group-size of 10,<br>
-You can change this with additional template-arguments:
+With standard-settings Your index has 32 bit and a group-size of 10.
 ```
 Clusters::index<int> index; // Integer-index
 Clusters::index<std::string> index; // String-index
