@@ -7,8 +7,7 @@ Clusters::list<_item_t, _size_t=uint32_t, _group_size=10>
 
 ## Creation
 To create a list You have to specify the item-type.<br>
-With standard-settings Your list has 32 bit and a group-size of 10,<br>
-You can change this with additional template-arguments:
+With standard-settings Your list has 32 bit and a group-size of 10.
 ```
 Clusters::list<int> list; // Integer-list
 Clusters::list<std::string> list; // String-list
