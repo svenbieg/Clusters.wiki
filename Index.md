@@ -33,7 +33,7 @@ added=index.add(6); // True
 added=index.add(5); // False - the item has existed already
 index.set(5); // Overwrites the item or adds it if doesn't exist
 bool removed=index.remove(5); // Remove number 5 (true)
-removed=index.remove(4); // False, the item didn't exist
+removed=index.remove(4); // False - the item didn't exist
 index.remove_at(0); // Remove item at position 0
 index.clear(); // Remove all items
 ```
