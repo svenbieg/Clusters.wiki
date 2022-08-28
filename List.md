@@ -17,18 +17,16 @@ Clusters::list<int, uint64_t, 100> list; // Integer-list with 64 bit and a group
 ## Access
 You can access items by position: 
 ```
-auto i=list[0]; // Returns the first item in the list
-auto i=list.get_at(0); // Same as above
+int* ptr=list.get_at(0); // Returns a pointer to the first item in the list
 auto count=list.get_count(); // Returns the number of items in the list
 ```
 
 ## Modification
 ```
 list.append(0); // Append value 0 to the list
-list.insert_at(0, 0); // Insert value 0 at position 0
-list[0]=0; // Set item at position 0 to 0
-list.set_at(0, 0); // Same as above
-list.remove_at(0); // Remove item at position 0
+bool inserted=list.insert_at(0, 0); // Insert value 0 at position 0
+bool set=list.set_at(0, 0); // Set item at position 0 to 0
+bool removed=list.remove_at(0); // Remove item at position 0
 list.clear(); // Remove all items
 ```
 
