@@ -24,8 +24,9 @@ auto count=list.get_count(); // Returns the number of items in the list
 ## Modification
 ```
 list.append(0); // Append value 0 to the list
-bool inserted=list.insert_at(0, 0); // Insert value 0 at position 0
-bool set=list.set_at(0, 0); // Set item at position 0 to 0
+bool inserted=list.insert_at(0, 0); // Insert value 0 at position 0 - True
+inserted=list.insert_at(5, 0); // Out of range - False
+bool set=list.set_at(0, 0); // Set item at position 0 to 0 if present
 bool removed=list.remove_at(0); // Remove item at position 0
 list.clear(); // Remove all items
 ```
