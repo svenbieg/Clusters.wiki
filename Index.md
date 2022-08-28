@@ -16,8 +16,7 @@ Clusters::index<int, uint64_t, 100> index; // Integer-index with 64 bit and a gr
 ## Access
 You can access items by position or by look-up:
 ```
-auto i=index[0]; // Returns the item at position 0
-auto i=index.get_at(0); // Same as above
+int* ptr=index.get_at(0); // Returns a pointer to the first item in the index
 bool found=index.contains(5); // Returns if the index contains the number 5
 auto it=index.find(5); // Returns an iterator at number 5 or above
 auto it=index.find(5, false); // Returns an iterator at number 5 or below
