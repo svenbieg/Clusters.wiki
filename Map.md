@@ -1,5 +1,5 @@
 The map is an [Index](https://github.com/svenbieg/Clusters/wiki/Index) with key-value-pairs.<br>
-Items can be added, removed and looked-up in constant-low time.<br>
+Items can be added, removed and looked-up in constant low time.<br>
 It is comparable to the map-class in the standard-library.
 ```
 Clusters::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
