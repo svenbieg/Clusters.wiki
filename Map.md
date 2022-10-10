@@ -17,7 +17,7 @@ Clusters::map<int, int, uint64_t, 100> index; // Integer-map with integer-values
 ## Access
 You can access items by position or by look-up:
 ```
-auto item=map.get_at(0); // Returns a pointer to the item at position 0
+auto item=map.get_at(0); // Returns the item at position 0
 bool found=map.try_get(0, &i); // Returns if the key exists and copies the value if present
 bool found=map.contains(5); // Returns if the map contains an item with a key of 5
 auto it=map.find(5); // Returns an iterator at the item with a key of 5 or above
