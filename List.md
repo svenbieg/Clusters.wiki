@@ -17,7 +17,6 @@ Clusters::list<int, uint64_t, 100> list; // Integer-list with 64 bit and a group
 ## Access
 You can access items by position: 
 ```
-I
 int i=list[0]; // Returns the first item in the list
 int i=list.get_at(0); // Same as above
 auto count=list.get_count(); // Returns the number of items in the list
