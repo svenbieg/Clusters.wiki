@@ -19,8 +19,8 @@ You can access items by position or by look-up:
 int i=index[0]; // Returns the value of the item with a key of zero
 int i=index.get_at(0); // Returns the first item in the index
 bool found=index.contains(5); // Returns if the index contains the number 5
-auto it=index.find(5); // Returns an iterator at number 5 or above
-auto it=index.find(5, false); // Returns an iterator at number 5 or below
+auto it=index.find(5); // Returns an iterator at number 5 if present
+auto it=index.find(5, find_func::below_or_equal); // Returns an iterator at number 5 or below
 auto count=index.get_count(); // Returns the number of items in the index
 ```
 
