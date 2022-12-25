@@ -21,7 +21,7 @@ int i=list[0]; // Returns the first item in the list
 int i=list.get_at(0); // Same as above
 auto count=list.get_count(); // Returns the number of items in the list
 bool found=list.contains(1); // Returns if the list contains the value 1
-int pos=0; list.index_of(1, &pos); // Returns the index of the value 1 if present
+int pos=0; bool found=list.index_of(1, &pos); // Returns the index of the value 1 if present
 ```
 
 ## Modification
