@@ -20,8 +20,8 @@ You can access items by position or by look-up:
 auto item=map.get_at(0); // Returns the item at position 0
 bool found=map.try_get(0, &i); // Returns if the key exists and copies the value if present
 bool found=map.contains(5); // Returns if the map contains an item with a key of 5
-auto it=map.find(5); // Returns an iterator at the item with a key of 5 or above
-auto it=map.find(5, false); // Returns an iterator at the item with a key of 5 or below
+auto it=map.find(5); // Returns an iterator at the item with a key of 5 if present
+auto it=map.find(5, find_func::below_or_equal); // Returns an iterator at the item with a key of 5 or below
 auto count=map.get_count(); // Returns the number of items in the map
 ```
 
