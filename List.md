@@ -20,14 +20,18 @@ You can access items by position:
 int i=list[0]; // Returns the first item in the list
 int i=list.get_at(0); // Same as above
 auto count=list.get_count(); // Returns the number of items in the list
+bool found=list.contains(1); // Returns if the list contains the value 1
+int pos=0; list.index_of(1, &pos); // Returns the index of the value 1 if present
 ```
 
 ## Modification
 ```
-list.append(0); // Append value 0 to the list
+bool added=list.add(0); // Appends the value 0 if not present
+list.append(0); // Append the value 0 to the list
 bool inserted=list.insert_at(0, 0); // Insert value 0 at position 0 - True
 inserted=list.insert_at(5, 0); // Out of range - False
 bool set=list.set_at(0, 0); // Set item at position 0 to 0 if present
+bool removed=list.remove(0); // Removes the value 0 if present
 bool removed=list.remove_at(0); // Remove item at position 0
 list.clear(); // Remove all items
 ```
