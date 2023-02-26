@@ -36,7 +36,7 @@ map.set(5, 0); // Overwrites the item or adds it if doesn't exist
 map[5]=0; // Same as above
 bool removed=map.remove(5); // Remove the item with a key of 5 (true)
 removed=map.remove(4); // False - the item didn't exist
-bool removed=map.remove(5, &item); // Remove the item with a key of 5 and return item
+removed=map.remove(5, &item); // Remove the item with a key of 5 and return item
 map.remove_at(0); // Remove item at position 0
 map.clear(); // Remove all items
 ```
