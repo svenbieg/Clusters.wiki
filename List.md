@@ -28,7 +28,8 @@ int pos=0; bool found=list.index_of(1, &pos); // Returns the index of the value 
 ```
 bool added=list.add(0); // Appends the value 0 if not present
 list.append(0); // Append the value 0 to the list
-int& item=list.insert_at(0, 0); // Insert value 0 at position 0 and return item
+int& item=list.insert_at(0); // Insert at position 0 and return item
+list.insert_at(0, 0); // Insert value 0 at position 0
 bool set=list.set_at(0, 0); // Set item at position 0 to 0 if present
 bool removed=list.remove(0); // Removes the value 0 if present
 bool removed=list.remove_at(0); // Remove item at position 0
