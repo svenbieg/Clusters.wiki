@@ -1,4 +1,4 @@
-Clusters are pyramidal-directories for ordering and sorting.
+Clusters are pyramidal directories for ordering and sorting.
 
 ## Different Clusters
 
