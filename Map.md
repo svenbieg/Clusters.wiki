@@ -1,14 +1,14 @@
 The map is an [Index](https://github.com/svenbieg/Clusters/wiki/Index) with key-value-pairs.<br>
 Items can be added, removed and looked-up in constant low time.<br>
 It is comparable to the map-class in the standard-library.
-```
+```cpp
 Clusters::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
 To create a map You need to specify the key- and the value-type.<br>
 With standard-settings Your map has 32 bit and a group-size of 10.
-```
+```cpp
 Clusters::map<int, int> map; // Integer-map with integer-values
 Clusters::map<std::string, std::string> index; // String-map with string-values
 Clusters::map<int, int, uint64_t, 100> index; // Integer-map with integer-values, 64 bit and a group-size of 100
@@ -16,7 +16,7 @@ Clusters::map<int, int, uint64_t, 100> index; // Integer-map with integer-values
 
 ## Access
 You can access items by position or by look-up:
-```
+```cpp
 auto item=map.get_at(0); // Returns the item at position 0
 bool found=map.try_get(0, &i); // Returns if the key exists and copies the value if present
 bool found=map.contains(5); // Returns if the map contains an item with a key of 5
@@ -28,7 +28,7 @@ auto count=map.get_count(); // Returns the number of items in the map
 ## Modification
 When adding an item it gets inserted at the right position automatically.<br>
 You can overwrite an existing item by using the set-function:
-```
+```cpp
 bool added=map.add(5, 0); // True
 added=map.add(6, 0); // True
 added=map.add(5, 1); // False - the item exists already
@@ -43,17 +43,17 @@ map.clear(); // Remove all items
 
 ## Iteration
 ### Standard-Iteration
-```
+```cpp
 for(auto &item: map)
     std::cout<<item.get_key()<<": "<<item.get_value()<<"\n"; // Prints every item to screen in correct order
 ```
 ### Reverse-Iteration
-```
+```cpp
 for(auto it=map.rbegin(); it.has_current(); it.move_previous())
     std::cout<<it->get_key()": "<<it->get_value()<<"\n"; // Prints items to the screen in correct reverse order
 ```
 ### Modifying while iterating
-```
+```cpp
 for(auto it=map.begin(); it.has_current(); )
     {
     if(it->get_key()%2==0)
@@ -68,7 +68,7 @@ for(auto it=map.begin(); it.has_current(); )
 ## Benchmark
 This is a comparison to the map-class in the standard-library.<br>
 I added 10'000'000 items in a release-build with full optimization:
-```
+```cpp
 int count=10'000'000;
 Clusters::map<int, int> clusters_map;
 for(int i=0; i<count; i++)
