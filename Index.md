@@ -64,7 +64,7 @@ for(auto it=index.begin(); it.has_current(); )
 
 ## Benchmark
 This is a comparison to the set-class in the standard-library.<br>
-I added 10'000'000 integers in a release-build with full optimization:
+I've added 10'000'000 integers in a release-build with full optimization:
 ```cpp
 int count=10'000'000;
 Clusters::index<int> index;
