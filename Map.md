@@ -67,7 +67,7 @@ for(auto it=map.begin(); it.has_current(); )
 
 ## Benchmark
 This is a comparison to the map-class in the standard-library.<br>
-I added 10'000'000 items in a release-build with full optimization:
+I've added 10'000'000 integers in a release-build with full optimization:
 ```cpp
 int count=10'000'000;
 Clusters::map<int, int> clusters_map;
