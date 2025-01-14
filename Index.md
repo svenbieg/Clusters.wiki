@@ -8,9 +8,9 @@ Clusters::index<_item_t, _size_t=uint32_t, _group_size=10>
 To create an index You need to specify the item-type.<br>
 With standard-settings Your index has 32 bit and a group-size of 10.
 ```cpp
-Clusters::index<int> index; // Integer-index
-Clusters::index<std::string> index; // String-index
-Clusters::index<int, uint64_t, 100> index; // Integer-index with 64 bit and a group-size of 100
+Collections::index<int> index; // Integer-index
+Collections::index<std::string> index; // String-index
+Collections::index<int, uint64_t, 100> index; // Integer-index with 64 bit and a group-size of 100
 ```
 
 ## Access
@@ -67,7 +67,7 @@ This is a comparison to the set-class in the standard-library.<br>
 I've added 10'000'000 integers in a release-build with full optimization:
 ```cpp
 int count=10'000'000;
-Clusters::index<int> index;
+Collections::index<int> index;
 for(int i=0; i<count; i++)
     index.add(i);
 std::set<int> set;
