@@ -2,16 +2,16 @@
 The most simple Cluster is the list. Items can be inserted and removed in constant low time.<br>
 There is no comparable class in the standard-library. A common application could be a flowing text.
 ```cpp
-Clusters::list<_item_t, _size_t=uint32_t, _group_size=10>
+Collections::list<_item_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
 To create a list You have to specify the item-type.<br>
 With standard-settings Your list has 32 bit and a group-size of 10.
 ```cpp
-Clusters::list<int> list; // Integer-list
-Clusters::list<std::string> list; // String-list
-Clusters::list<int, uint64_t, 100> list; // Integer-list with 64 bit and a group-size of 100
+Collections::list<int> list; // Integer-list
+Collections::list<std::string> list; // String-list
+Collections::list<int, uint64_t, 100> list; // Integer-list with 64 bit and a group-size of 100
 ```
 
 ## Access
