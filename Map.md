@@ -2,16 +2,16 @@ The map is an [index](https://github.com/svenbieg/Clusters/wiki/Index) with key-
 Items can be added, removed and looked-up in constant low time.<br>
 It is comparable to the map-class in the standard-library.
 ```cpp
-Clusters::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
+Collections::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
 To create a map You need to specify the key- and the value-type.<br>
 With standard-settings Your map has 32 bit and a group-size of 10.
 ```cpp
-Clusters::map<int, int> map; // Integer-map with integer-values
-Clusters::map<std::string, std::string> index; // String-map with string-values
-Clusters::map<int, int, uint64_t, 100> index; // Integer-map with integer-values, 64 bit and a group-size of 100
+Collections::map<int, int> map; // Integer-map with integer-values
+Collections::map<std::string, std::string> index; // String-map with string-values
+Collections::map<int, int, uint64_t, 100> index; // Integer-map with integer-values, 64 bit and a group-size of 100
 ```
 
 ## Access
@@ -67,10 +67,10 @@ for(auto it=map.begin(); it.has_current(); )
 
 ## Benchmark
 This is a comparison to the map-class in the standard-library.<br>
-I've added 10'000'000 integers in a release-build with full optimization:
+I've added 10'000'000 integer-pairs in a release-build with full optimization:
 ```cpp
 int count=10'000'000;
-Clusters::map<int, int> clusters_map;
+Collections::map<int, int> clusters_map;
 for(int i=0; i<count; i++)
     clusters_map.add(i, i);
 std::map<int, int> std_map;
