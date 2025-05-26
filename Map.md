@@ -2,16 +2,16 @@ The map is an [index](https://github.com/svenbieg/Clusters/wiki/Index) with key-
 Items can be added, removed and looked-up in constant low time.<br>
 It is comparable to the map-class in the standard-library.
 ```cpp
-Collections::map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
+map<_key_t, _value_t, _size_t=uint32_t, _group_size=10>
 ```
 
 ## Creation
 To create a map You need to specify the key- and the value-type.<br>
 With standard-settings Your map has 32 bit and a group-size of 10.
 ```cpp
-Collections::map<int, int> map; // Integer-map with integer-values
-Collections::map<std::string, std::string> index; // String-map with string-values
-Collections::map<int, int, uint64_t, 100> index; // Integer-map with integer-values, 64 bit and a group-size of 100
+map<int, int> map; // Integer-map with integer-values
+map<std::string, std::string> index; // String-map with string-values
+map<int, int, uint64_t, 100> index; // Integer-map with integer-values, 64 bit and a group-size of 100
 ```
 
 ## Access
