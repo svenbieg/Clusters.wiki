@@ -1,4 +1,4 @@
-The map is an [index](https://github.com/svenbieg/Clusters/wiki/Index) with key-value-pairs.<br>
+The map is an [index](https://github.com/svenbieg/Clusters/wiki/Index) of key-value-pairs.<br>
 Items can be added, removed and looked-up in constant low time.<br>
 It is comparable to the map-class in the standard-library.
 ```cpp
